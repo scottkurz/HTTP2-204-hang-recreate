@@ -6,6 +6,14 @@
         <user name="username" password="password" />
     </basicRegistry>
     <keyStore id="defaultKeyStore" password="password" />
-    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443" />
+
+
+    <!-- Default config uses HTTP/2 and provokes the hang -->
+    <httpEndpoint  id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443" />
+    <!-- Override config uses HTTP/1.1 and does not hang -->
+    <!--
+    <httpEndpoint  protocolVersion="http/1.1" id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443" />
+    -->
+
     <webApplication location="restdel.war" contextRoot="/"/>
 </server>
